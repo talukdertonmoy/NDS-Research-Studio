@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 NDS_SECURE_COOKIE=1 NDS_DB=/app/instance/nds_validation96.sqlite3
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home --uid 10001 nds
+COPY --chown=nds:nds . .
+RUN mkdir -p /app/instance && chown nds:nds /app/instance
+EXPOSE 8000
+# Start as root for the mounted volume's permissions; cloud_start drops to nds.
+CMD ["python", "cloud_start.py"]

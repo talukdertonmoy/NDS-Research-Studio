@@ -1,0 +1,11 @@
+instance/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+*.zip
+.env
+.env.*
+replay_runs/

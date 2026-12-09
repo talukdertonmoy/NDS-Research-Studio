@@ -1,0 +1,12 @@
+-r requirements.txt
+torch
+transformers
+sentence-transformers
+spacy
+nltk
+scipy
+pandas
+openpyxl
+sentencepiece
+fastcoref==2.1.6
+trafilatura

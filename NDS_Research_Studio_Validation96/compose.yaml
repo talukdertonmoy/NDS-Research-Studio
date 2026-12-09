@@ -1,0 +1,13 @@
+services:
+  nds:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      NDS_DB: /app/instance/nds_validation96.sqlite3
+      NDS_SECURE_COOKIE: "0"
+    volumes:
+      - nds-validation96-data:/app/instance
+    restart: unless-stopped
+volumes:
+  nds-validation96-data:

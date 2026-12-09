@@ -1,0 +1,97 @@
+﻿pair_id,group,category,event_id,machine_type,machine_pattern,D1,D2,D3,D4,machine_full,machine_partial,word_count,prior_practice_exposure_possible
+RUPAK_003,B,Economy and business,Rupak:3,PARTIAL_3D,D1+D3+D4,3,,2,4,,75.0,805,False
+RUPAK_005,B,Economy and business,Rupak:5,PARTIAL_2D,D1+D3,3,,2,,,62.5,1503,False
+RUPAK_011,A,Economy and business,Rupak:11,FULL_4D,D1+D2+D3+D4,2,0.1839,0,2,26.15,,611,False
+RUPAK_014,A,Economy and business,Rupak:14,PARTIAL_2D,D1+D2,3,0.6807,,,,46.01,3749,False
+RUPAK_017,B,Economy and business,Rupak:17,PARTIAL_2D,D1+D2,3,0.0693,,,,38.37,1274,False
+RUPAK_020,B,Economy and business,Rupak:20,PARTIAL_2D,D1+D4,3,,,4,,87.5,1129,False
+RUPAK_022,A,Economy and business,Rupak:22,PARTIAL_2D,D1+D4,2,,,2,,50.0,1046,False
+RUPAK_023,A,Economy and business,Rupak:23,PARTIAL_2D,D1+D3,3,,1,,,50.0,1272,False
+RUPAK_024,B,Economy and business,Rupak:24,PARTIAL_3D,D1+D2+D4,3,0.4218,,4,,61.85,930,False
+RUPAK_025,A,Economy and business,Rupak:25,FULL_4D,D1+D2+D3+D4,2,0.2181,1,0,20.11,,589,False
+RUPAK_029,A,Economy and business,Rupak:29,FULL_4D,D1+D2+D3+D4,3,0.0952,2,2,44.34,,651,False
+RUPAK_031,B,Economy and business,Rupak:31,PARTIAL_3D,D1+D2+D3,3,0.037,2,,,41.98,2325,False
+RUPAK_032,A,Economy and business,Rupak:32,PARTIAL_3D,D1+D2+D4,3,0.6928,,2,,47.44,1275,False
+RUPAK_033,B,Economy and business,Rupak:33,PARTIAL_2D,D1+D3,2,,0,,,25.0,867,False
+RUPAK_037,B,Food and Agriculture,Rupak:37,FULL_4D,D1+D2+D3+D4,3,0.3568,0,0,20.98,,420,False
+RUPAK_041,B,Food and Agriculture,Rupak:41,PARTIAL_2D,D1+D4,3,,,2,,62.5,1815,False
+RUPAK_042,B,Food and Agriculture,Rupak:42,PARTIAL_3D,D1+D3+D4,3,,1,2,,50.0,730,False
+RUPAK_043,B,Food and Agriculture,Rupak:43,PARTIAL_2D,D1+D2,3,0.5158,,,,43.95,1964,False
+RUPAK_045,A,Food and Agriculture,Rupak:45,FULL_4D,D1+D2+D3+D4,3,0.3675,2,2,46.05,,655,False
+RUPAK_047,B,Food and Agriculture,Rupak:47,FULL_4D,D1+D2+D3+D4,2,0.1441,0,4,38.4,,448,False
+RUPAK_050,A,Food and Agriculture,Rupak:50,FULL_4D,D1+D2+D3+D4,2,0.0,1,2,31.25,,1019,False
+RUPAK_052,B,Food and Agriculture,Rupak:52,FULL_4D,D1+D2+D3+D4,3,0.3093,0,2,33.18,,806,False
+RUPAK_055,B,Food and Agriculture,Rupak:55,PARTIAL_2D,D1+D4,2,,,4,,75.0,785,False
+RUPAK_056,A,Food and Agriculture,Rupak:56,PARTIAL_2D,D1+D4,2,,,2,,50.0,2068,False
+RUPAK_062,B,Food and Agriculture,Rupak:62,PARTIAL_3D,D1+D2+D4,3,0.2577,,2,,43.81,818,False
+RUPAK_063,B,Food and Agriculture,Rupak:63,FULL_4D,D1+D2+D3+D4,3,0.0,2,0,31.25,,1816,False
+RUPAK_064,A,Food and Agriculture,Rupak:64,FULL_4D,D1+D2+D3+D4,2,0.0315,0,0,12.7,,569,False
+RUPAK_065,B,Food and Agriculture,Rupak:65,PARTIAL_3D,D1+D2+D3,3,0.2545,2,,,43.79,838,False
+RUPAK_067,B,Transport and Infrastructure,Rupak:67,FULL_4D,D1+D2+D3+D4,3,0.6577,2,2,47.86,,620,False
+RUPAK_068,A,Transport and Infrastructure,Rupak:68,FULL_4D,D1+D2+D3+D4,3,0.5443,2,2,47.15,,1904,False
+RUPAK_070,B,Transport and Infrastructure,Rupak:70,PARTIAL_2D,D1+D2,3,0.1293,,,,39.12,2187,False
+RUPAK_072,A,Transport and Infrastructure,Rupak:72,FULL_4D,D1+D2+D3+D4,4,0.2181,0,2,38.86,,753,False
+RUPAK_074,B,Transport and Infrastructure,Rupak:74,PARTIAL_2D,D1+D2,2,0.5337,,,,31.67,1376,False
+RUPAK_075,A,Transport and Infrastructure,Rupak:75,PARTIAL_3D,D1+D2+D3,3,0.8457,2,,,48.71,423,False
+RUPAK_076,A,Transport and Infrastructure,Rupak:76,PARTIAL_2D,D1+D3,3,,1,,,50.0,1159,False
+RUPAK_083,A,Transport and Infrastructure,Rupak:83,PARTIAL_3D,D1+D3+D4,4,,2,4,,83.33,442,False
+RUPAK_087,B,Transport and Infrastructure,Rupak:87,PARTIAL_2D,D1+D3,3,,2,,,62.5,911,False
+RUPAK_088,A,Transport and Infrastructure,Rupak:88,PARTIAL_3D,D1+D2+D4,3,0.1652,,2,,43.04,1537,False
+RUPAK_089,B,Transport and Infrastructure,Rupak:89,PARTIAL_2D,D1+D2,3,0.0691,,,,38.36,995,False
+RUPAK_091,B,Transport and Infrastructure,Rupak:91,FULL_4D,D1+D2+D3+D4,3,1.146,2,4,63.41,,889,False
+RUPAK_092,A,Transport and Infrastructure,Rupak:92,FULL_4D,D1+D2+D3+D4,3,0.0011,0,2,31.26,,931,False
+RUPAK_094,B,Transport and Infrastructure,Rupak:94,FULL_4D,D1+D2+D3+D4,3,0.2437,2,2,45.27,,842,False
+RUPAK_095,B,Transport and Infrastructure,Rupak:95,PARTIAL_3D,D1+D2+D4,3,1.7473,,2,,56.23,1622,False
+RUPAK_099,B,Transport and Infrastructure,Rupak:99,FULL_4D,D1+D2+D3+D4,3,0.073,0,2,31.71,,612,False
+TONMOY_E0001,B,Accidents and disasters,Tonmoy:E0001,PARTIAL_2D,D1+D3,3,,0,,,37.5,278,False
+TONMOY_E0002,B,"Environment, climate, and weather",Tonmoy:E0002,PARTIAL_3D,D1+D3+D4,3,,0,2,,41.67,430,False
+TONMOY_E0003,A,Accidents and disasters,Tonmoy:E0003,FULL_4D,D1+D2+D3+D4,3,0.0501,1,2,37.81,,475,False
+TONMOY_E0004,B,Accidents and disasters,Tonmoy:E0004,PARTIAL_2D,D1+D4,3,,,4,,87.5,499,False
+TONMOY_E0005,A,Lifestyle and human interest,Tonmoy:E0005,PARTIAL_3D,D1+D2+D3,3,0.7639,2,,,48.03,705,False
+TONMOY_E0006,A,Accidents and disasters,Tonmoy:E0006,PARTIAL_2D,D1+D2,3,0.0139,,,,37.67,1882,False
+TONMOY_E0007,B,Media and communications,Tonmoy:E0007,FULL_4D,D1+D2+D3+D4,3,0.2427,1,2,39.02,,672,False
+TONMOY_E0010,A,Accidents and disasters,Tonmoy:E0010,PARTIAL_2D,D1+D3,3,,0,,,37.5,753,False
+TONMOY_E0011,B,Accidents and disasters,Tonmoy:E0011,FULL_4D,D1+D2+D3+D4,3,0.0226,1,2,37.64,,548,False
+TONMOY_E0014,A,Accidents and disasters,Tonmoy:E0014,PARTIAL_3D,D1+D2+D4,3,0.0009,,2,,41.67,501,False
+TONMOY_E0015,A,Accidents and disasters,Tonmoy:E0015,PARTIAL_3D,D1+D3+D4,3,,2,2,,58.33,647,False
+TONMOY_E0017,B,"Environment, climate, and weather",Tonmoy:E0017,FULL_4D,D1+D2+D3+D4,2,0.4936,2,2,40.59,,530,False
+TONMOY_E0019,A,"Environment, climate, and weather",Tonmoy:E0019,PARTIAL_2D,D1+D4,2,,,2,,50.0,553,False
+TONMOY_E0023,A,"Environment, climate, and weather",Tonmoy:E0023,PARTIAL_2D,D1+D3,3,,1,,,50.0,739,False
+TONMOY_E0024,A,"Environment, climate, and weather",Tonmoy:E0024,PARTIAL_3D,D1+D2+D3,3,0.0472,2,,,42.06,602,False
+TONMOY_E0025,B,Science and technology,Tonmoy:E0025,FULL_4D,D1+D2+D3+D4,2,0.0363,2,3,43.98,,679,False
+TONMOY_E0028,A,Science and technology,Tonmoy:E0028,PARTIAL_3D,D1+D2+D3,2,0.0288,0,,,16.91,1085,False
+TONMOY_E0029,A,Science and technology,Tonmoy:E0029,PARTIAL_3D,D1+D2+D3,3,0.2822,2,,,44.02,881,False
+TONMOY_E0031,A,Science and technology,Tonmoy:E0031,FULL_4D,D1+D2+D3+D4,3,0.1971,0,2,32.48,,369,True
+TONMOY_E0032,A,Science and technology,Tonmoy:E0032,FULL_4D,D1+D2+D3+D4,4,0.0781,0,2,37.99,,696,False
+TONMOY_E0033,A,Science and technology,Tonmoy:E0033,FULL_4D,D1+D2+D3+D4,2,0.0019,0,1,18.76,,547,False
+TONMOY_E0035,B,Travel and tourism,Tonmoy:E0035,FULL_4D,D1+D2+D3+D4,2,0.7404,2,2,42.13,,952,False
+TONMOY_E0036,B,Sports,Tonmoy:E0036,FULL_4D,D1+D2+D3+D4,2,0.6496,2,2,41.56,,550,False
+TONMOY_E0042,B,Sports,Tonmoy:E0042,PARTIAL_3D,D1+D2+D3,2,0.2117,2,,,35.1,556,False
+TONMOY_E0043,B,Sports,Tonmoy:E0043,PARTIAL_3D,D1+D2+D3,2,1.2113,2,,,43.43,901,False
+TONMOY_E0049,B,Sports,Tonmoy:E0049,PARTIAL_3D,D1+D3+D4,3,,0,0,,25.0,551,False
+TONMOY_E0050,A,Sports,Tonmoy:E0050,PARTIAL_3D,D1+D3+D4,3,,2,1,,50.0,767,False
+TONMOY_E0052,A,Sports,Tonmoy:E0052,FULL_4D,D1+D2+D3+D4,2,2.739,2,1,48.37,,754,False
+TONMOY_E0053,A,Arts and culture,Tonmoy:E0053,FULL_4D,D1+D2+D3+D4,2,0.357,0,0,14.73,,519,False
+TONMOY_E0054,A,Arts and culture,Tonmoy:E0054,FULL_4D,D1+D2+D3+D4,2,0.6211,0,2,28.88,,866,False
+TONMOY_E0056,A,Arts and culture,Tonmoy:E0056,PARTIAL_3D,D1+D2+D4,3,0.2356,,2,,43.63,551,False
+TONMOY_E0057,A,Arts and culture,Tonmoy:E0057,PARTIAL_2D,D1+D2,3,0.0998,,,,38.75,1303,False
+TONMOY_E0058,A,Science and technology,Tonmoy:E0058,FULL_4D,D1+D2+D3+D4,2,0.3135,0,2,26.96,,961,False
+TONMOY_E0059,A,Arts and culture,Tonmoy:E0059,PARTIAL_3D,D1+D2+D3,2,0.0965,2,,,34.14,1558,False
+TONMOY_E0060,B,Arts and culture,Tonmoy:E0060,PARTIAL_3D,D1+D2+D3,3,0.4343,2,,,45.29,1331,False
+TONMOY_E0062,B,Arts and culture,Tonmoy:E0062,PARTIAL_3D,D1+D3+D4,2,,1,2,,41.67,676,False
+TONMOY_E0064,B,Entertainment,Tonmoy:E0064,PARTIAL_2D,D1+D3,2,,0,,,25.0,455,False
+TONMOY_E0066,B,Entertainment,Tonmoy:E0066,FULL_4D,D1+D2+D3+D4,2,1.748,2,2,48.43,,588,False
+TONMOY_E0067,A,Entertainment,Tonmoy:E0067,FULL_4D,D1+D2+D3+D4,2,0.6516,0,2,29.07,,370,False
+TONMOY_E0068,B,Entertainment,Tonmoy:E0068,FULL_4D,D1+D2+D3+D4,3,1.0714,1,2,44.2,,611,False
+TONMOY_E0072,A,Entertainment,Tonmoy:E0072,PARTIAL_2D,D1+D2,2,0.1588,,,,26.98,839,False
+TONMOY_E0073,A,Entertainment,Tonmoy:E0073,PARTIAL_3D,D1+D3+D4,3,,0,0,,25.0,325,False
+TONMOY_E0074,B,Lifestyle and human interest,Tonmoy:E0074,FULL_4D,D1+D2+D3+D4,2,0.1287,0,2,25.8,,910,False
+TONMOY_E0078,B,Lifestyle and human interest,Tonmoy:E0078,FULL_4D,D1+D2+D3+D4,2,0.211,2,2,38.82,,1106,False
+TONMOY_E0082,B,Entertainment,Tonmoy:E0082,FULL_4D,D1+D2+D3+D4,2,1.046,0,1,25.29,,714,False
+TONMOY_E0085,B,Media and communications,Tonmoy:E0085,PARTIAL_3D,D1+D2+D3,2,0.2974,1,,,27.48,986,False
+TONMOY_E0086,A,Media and communications,Tonmoy:E0086,PARTIAL_2D,D1+D2,2,0.2752,,,,28.44,1202,False
+TONMOY_E0090,A,Accidents and disasters,Tonmoy:E0090,PARTIAL_3D,D1+D2+D3,2,0.4877,0,,,20.73,903,False
+TONMOY_E0093,B,Travel and tourism,Tonmoy:E0093,FULL_4D,D1+D2+D3+D4,2,0.0312,2,1,31.45,,311,False
+TONMOY_E0095,A,Travel and tourism,Tonmoy:E0095,FULL_4D,D1+D2+D3+D4,3,0.1834,0,1,26.15,,869,False
+TONMOY_E0097,A,Travel and tourism,Tonmoy:E0097,PARTIAL_3D,D1+D3+D4,3,,2,2,,58.33,719,False
+TONMOY_E0100,A,Travel and tourism,Tonmoy:E0100,FULL_4D,D1+D2+D3+D4,2,0.013,0,1,18.83,,570,False

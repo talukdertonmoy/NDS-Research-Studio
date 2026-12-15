@@ -137,6 +137,15 @@ def logout(req:Request):
 @app.get('/api/schema')
 def schema(req:Request):
  with db() as c:auth(req,c);return {'schema':SCHEMA,'anchors':ANCHORS,'statuses':STATUSES,'version':setting(c,'protocol_version')}
+MAX_EXAM_ATTEMPTS=3
+def exam_history(c,u):
+ return [dict(json.loads(row['result']),attempt=row['attempt']) for row in c.execute('SELECT attempt,result FROM exams WHERE user=? ORDER BY attempt',(u,))]
+def next_exam_attempt(c,u):
+ history=exam_history(c,u)
+ if any(x['passed'] for x in history):raise HTTPException(409,'Exam already passed.')
+ attempt=history[-1]['attempt']+1 if history else 1
+ if attempt>MAX_EXAM_ATTEMPTS:raise HTTPException(409,'All three attempts used. Contact coordinator.')
+ return attempt
 @app.get('/api/training')
 def training(req:Request):
  with db() as c:
@@ -145,7 +154,7 @@ def training(req:Request):
   if {l[0] for l in LESSONS}<=done or r['role']=='admin':
    for pid,case in academy.WORKED.items():
     row=copy.deepcopy(case);q=academy.WORKED_CHECKS[pid];row.update(id=pid,articles=PAIRS[pid]['articles'],check={k:q[k] for k in ('prompt','prompt_bn','options')},full_nds=round(100*sum(case['scores'].values())/16,2));worked.append(row)
-  return {'lessons':academy.course(),'done':sorted(done),'worked':worked,'course_ready':course_ready(c,u),'practice_ready':practice_ready(c,u),'practice_count':sum(x[0] in PRACTICE_IDS for x in c.execute("SELECT pair FROM annotations WHERE user=? AND state='submitted'",(u,))),'exam_result':json.loads(e[0]) if e else None,'approved':bool(r['approved']),'protocol_approved':setting(c,'protocol_approved'),'course_version':academy.VERSION,'academy_approved':setting(c,'academy_approved',False)}
+  return {'lessons':academy.course(),'done':sorted(done),'worked':worked,'course_ready':course_ready(c,u),'practice_ready':practice_ready(c,u),'practice_count':sum(x[0] in PRACTICE_IDS for x in c.execute("SELECT pair FROM annotations WHERE user=? AND state='submitted'",(u,))),'exam_result':json.loads(e[0]) if e else None,'exam_history':exam_history(c,u),'max_exam_attempts':MAX_EXAM_ATTEMPTS,'approved':bool(r['approved']),'protocol_approved':setting(c,'protocol_approved'),'course_version':academy.VERSION,'academy_approved':setting(c,'academy_approved',False)}
 @app.post('/api/lesson/{lid}')
 async def lesson(lid:str,req:Request):
  body=await req.json()
@@ -173,7 +182,7 @@ def exam(req:Request):
   r=auth(req,c)
   if not setting(c,'protocol_approved') or not setting(c,'academy_approved',False):raise HTTPException(409,'Administrator must approve the protocol and revised bilingual academy first.')
   if not course_ready(c,r['id']) or not practice_ready(c,r['id']):raise HTTPException(409,'Finish all lessons, both worked examples and both real-news practice pairs first.')
-  if c.execute('SELECT 1 FROM exams WHERE user=?',(r['id'],)).fetchone():raise HTTPException(409,'Exam already submitted. Contact coordinator for supervised retraining; no automatic repeat on same form.')
+  next_exam_attempt(c,r['id'])
   return [{'id':i,'dim':q['dim'],'prompt':q['prompt'],'prompt_bn':academy.EXAM_BN[i],'options':q['options']} for i,q in enumerate(EXAM)]
 @app.post('/api/exam')
 async def submit_exam(req:Request):
@@ -181,7 +190,9 @@ async def submit_exam(req:Request):
  with db() as c:
   r=auth(req,c);c.execute('BEGIN IMMEDIATE')
   if not setting(c,'protocol_approved') or not setting(c,'academy_approved',False) or not course_ready(c,r['id']) or not practice_ready(c,r['id']):raise HTTPException(409,'Training, practice or approval incomplete')
-  if c.execute('SELECT 1 FROM exams WHERE user=?',(r['id'],)).fetchone():raise HTTPException(409,'Exam is locked')
+  attempt=next_exam_attempt(c,r['id'])
+  if type(b.get('attempt',1)) is not int or b.get('attempt',1)!=attempt:raise HTTPException(409,'Exam attempt changed. Reload the examination before submitting.')
+  if attempt>1 and b.get('reviewed_training') is not True:raise HTTPException(400,'Review the training before retrying.')
   if not isinstance(answers,dict) or set(answers)!=set(map(str,range(len(EXAM)))):raise HTTPException(400,'Answer all questions')
   totals={};correct=0;critical=[]
   for i,q in enumerate(EXAM):
@@ -190,7 +201,7 @@ async def submit_exam(req:Request):
    good=a==q['answer'];correct+=good;d=totals.setdefault(q['dim'],[0,0]);d[0]+=good;d[1]+=1
    if not good and q['critical']:critical.append(i+1)
   scores={k:round(100*a/b,1) for k,(a,b) in totals.items()};overall=round(100*correct/len(EXAM),1);passed=overall>=85 and all(scores[k]>=80 for k in ['D1','D2','D3','D4']) and not critical
-  result={'overall':overall,'sections':scores,'critical_items':critical,'passed':passed,'n':len(EXAM)};c.execute('INSERT INTO exams VALUES(?,?,?,?,?)',(r['id'],1,dump(answers),dump(result),now()));audit(c,r['id'],'exam_submitted','exam-1',result);return result
+  result={'overall':overall,'sections':scores,'critical_items':critical,'passed':passed,'n':len(EXAM),'attempt':attempt,'reviewed_training':attempt>1};c.execute('INSERT INTO exams VALUES(?,?,?,?,?)',(r['id'],attempt,dump(answers),dump(result),now()));audit(c,r['id'],'exam_submitted','exam-'+str(attempt),result);return result
 
 def accessible(c,r,p):
  if r['role']=='admin':return True
@@ -199,7 +210,7 @@ def accessible(c,r,p):
  if kind=='practice':return course_ready(c,u)
  if not course_ready(c,u) or not practice_ready(c,u):return False
  if not setting(c,'academy_approved',False):return False
- if kind=='qualification':return bool(c.execute('SELECT 1 FROM exams WHERE user=?',(u,)).fetchone())
+ if kind=='qualification':return any(x['passed'] for x in exam_history(c,u))
  if kind=='pilot':return bool(r['approved'] and setting(c,'pilot_released'))
  return bool(r['approved'] and r['pilot_approved'] and setting(c,'production_released') and p['group']==u[0])
 def public_pair(p,admin=False):return {k:v for k,v in p.items() if k in ('id','group','category','kind','articles','source_id') or admin and k in ('event_id','prior_gate')}
@@ -267,7 +278,7 @@ def overview(req:Request):
  with db() as c:
   auth(req,c,True);out=[]
   for u in USERS:
-   r=c.execute('SELECT id,approved,pilot_approved FROM users WHERE id=?',(u,)).fetchone();x=dict(r);x['lessons']=len(course_done(c,u));e=c.execute('SELECT result FROM exams WHERE user=?',(u,)).fetchone();x['exam']=json.loads(e[0]) if e else None
+   r=c.execute('SELECT id,approved,pilot_approved FROM users WHERE id=?',(u,)).fetchone();x=dict(r);x['lessons']=len(course_done(c,u));e=c.execute('SELECT result FROM exams WHERE user=? ORDER BY attempt DESC LIMIT 1',(u,)).fetchone();x['exam']=json.loads(e[0]) if e else None;x['exam_history']=exam_history(c,u)
    completed={a['pair'] for a in c.execute("SELECT pair FROM annotations WHERE user=? AND state='submitted'",(u,))};x.update({k:sum(PAIRS[p]['kind']==k for p in completed) for k in ['practice','qualification','pilot','production']});out.append(x)
   return {'users':out,'protocol_approved':setting(c,'protocol_approved'),'protocol_version':setting(c,'protocol_version'),'protocol_note':setting(c,'protocol_note'),'pilot_released':setting(c,'pilot_released'),'production_released':setting(c,'production_released'),'pairs':len(CORPUS),'selection_counts':SELECTION['production_counts'],'selection_groups':SELECTION['group_counts'],'group_word_counts':SELECTION['group_word_counts'],'pilot_count':len(PILOT),'exposure_note':SELECTION['exposure_note'],'excluded':json.loads((ROOT/'data/excluded.json').read_text(encoding='utf-8')),'scope_flags':[p['id'] for p in CORPUS if p['prior_gate']!='EVENT_ALIGNMENT_PASS'],'adjudicated':sum(x[0] in {p['id'] for p in CORPUS} for x in c.execute('SELECT pair FROM adjudications')),'reserved':academy.RESERVED,'academy_approved':setting(c,'academy_approved',False),'academy_note':setting(c,'academy_note','')}
 @app.post('/api/admin/academy-approval')
@@ -294,7 +305,7 @@ def keys(req:Request):
 async def approve(u:str,req:Request):
  b=await req.json()
  with db() as c:
-  r=auth(req,c,True);e=c.execute('SELECT result FROM exams WHERE user=?',(u,)).fetchone();note=str(b.get('note','')).strip();practical={x['pair'] for x in c.execute("SELECT pair FROM annotations WHERE user=? AND state='submitted'",(u,))}
+  r=auth(req,c,True);e=c.execute('SELECT result FROM exams WHERE user=? ORDER BY attempt DESC LIMIT 1',(u,)).fetchone();note=str(b.get('note','')).strip();practical={x['pair'] for x in c.execute("SELECT pair FROM annotations WHERE user=? AND state='submitted'",(u,))}
   if u not in USERS or not setting(c,'protocol_approved') or not setting(c,'academy_approved',False) or not e or not json.loads(e[0])['passed'] or not course_ready(c,u) or not practice_ready(c,u) or not {x['id'] for x in PRACTICAL}<=practical or len(note)<20:raise HTTPException(409,'Passing exam, all three practical submissions and documented expert review required.')
   c.execute('UPDATE users SET approved=1 WHERE id=?',(u,));audit(c,r['id'],'qualification_approved',u,{'note':note});return {'ok':True}
 @app.post('/api/admin/release/{phase}')

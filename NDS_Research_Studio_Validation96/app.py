@@ -137,14 +137,14 @@ def logout(req:Request):
 @app.get('/api/schema')
 def schema(req:Request):
  with db() as c:auth(req,c);return {'schema':SCHEMA,'anchors':ANCHORS,'statuses':STATUSES,'version':setting(c,'protocol_version')}
-MAX_EXAM_ATTEMPTS=3
+MAX_EXAM_ATTEMPTS=5
 def exam_history(c,u):
  return [dict(json.loads(row['result']),attempt=row['attempt']) for row in c.execute('SELECT attempt,result FROM exams WHERE user=? ORDER BY attempt',(u,))]
 def next_exam_attempt(c,u):
  history=exam_history(c,u)
  if any(x['passed'] for x in history):raise HTTPException(409,'Exam already passed.')
  attempt=history[-1]['attempt']+1 if history else 1
- if attempt>MAX_EXAM_ATTEMPTS:raise HTTPException(409,'All three attempts used. Contact coordinator.')
+ if attempt>MAX_EXAM_ATTEMPTS:raise HTTPException(409,'All five attempts used. Contact coordinator.')
  return attempt
 @app.get('/api/training')
 def training(req:Request):

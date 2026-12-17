@@ -26,5 +26,22 @@ if not app.DB.exists():
 with app.db() as conn:
     if conn.execute('SELECT count(*) FROM users').fetchone()[0] != 5:
         raise SystemExit('Unexpected account count; check the existing study database.')
+    # Apply the explicitly configured B2 credential reset only once per hash.
+    reset_hash = os.environ.pop('NDS_B2_RESET_HASH', '')
+    if reset_hash:
+        import re
+        if not re.fullmatch(r'[0-9a-f]{32}:[0-9a-f]{64}', reset_hash):
+            raise SystemExit('Invalid B2 reset hash.')
+        marker = 'b2_password_reset_' + app.sha(reset_hash)
+        if not app.setting(conn, marker, False):
+            updated = conn.execute(
+                "UPDATE users SET password=?, must_change=1 WHERE id='B2' AND role='annotator'",
+                (reset_hash,))
+            if updated.rowcount != 1:
+                raise SystemExit('B2 annotator not found.')
+            conn.execute("DELETE FROM sessions WHERE user='B2'")
+            app.audit(conn, 'admin', 'password_reset', 'B2')
+            app.set_setting(conn, marker, True)
+            print('B2 password reset applied; existing research records retained.', flush=True)
 import uvicorn
 uvicorn.run(app.app, host='0.0.0.0', port=int(os.environ.get('PORT', '8000')), workers=1)

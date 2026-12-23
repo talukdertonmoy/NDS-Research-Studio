@@ -1,6 +1,40 @@
-# NDS Research Studio v1.3 — Validation96
+# NDS Research Studio — Validation96 (v1.3)
 
-A fresh, self-hosted, four-annotator validation study. No threshold calibration or overall-weight fitting is required or executed. Equal weights remain fixed. This release is based on the actual uploaded `nds_v1_11_run(1).zip` and the previous bilingual academy. It is not an independent external test dataset.
+**A bilingual human-annotation and evaluation platform for Narrative Divergence Score (NDS) research.**
+
+## Live application
+
+[**Open NDS Research Studio**](https://nds-validation96-production.up.railway.app)
+
+The production application is hosted on Railway using HTTPS. Authentication is required; study records and coordinator functions are reserved for authorized participants. The live link opens the application, not a public demo account.
+
+Related research code: [NDS Project](https://github.com/talukdertonmoy/NDS-Project).
+
+## Project overview
+
+NDS Research Studio supports a structured human evaluation of how news articles covering the same event differ in their narratives. It provides a controlled workflow for annotator training, independent scoring, review, and comparison of human references with automated NDS outputs.
+
+### Key capabilities
+
+- **Bilingual training:** English and Bangla guidance, worked examples, practice cases, knowledge assessments, and practical qualification.
+- **Validation workflow:** four annotators in two groups, 96 selected production pairs, and 192 planned independent production judgments.
+- **Structured evaluation:** independent holistic ratings, dimension-level annotation (D1–D4), evidence selection, and explicit handling of missing or non-comparable dimensions.
+- **Quality and reliability:** training and pilot release gates, independent submissions, adjudication, exposure tracking, and preservation of original records.
+- **Research exports:** CSV outputs for machine–human score comparison, adjudicated references, reliability analysis, and audit history.
+- **Hosted and local operation:** authenticated Railway deployment with persistent storage, plus a Windows launcher for self-hosted research.
+
+### Technology stack
+
+| Component | Technology |
+| --- | --- |
+| Backend | Python, FastAPI, Uvicorn |
+| Data and analysis | SQLite, NumPy, CSV |
+| User interface | Browser-based bilingual annotation workflow |
+| Deployment | Docker, Railway, persistent storage |
+
+### Research scope
+
+This is a validation-only study platform. It does not carry out threshold calibration, weight fitting, or external LLM scoring. Equal weights remain fixed. Validation96 is based on the uploaded `nds_v1_11_run(1).zip` and the previous bilingual academy; it is not an independent external test dataset. The platform supports a study protocol but does not itself establish completed empirical validation.
 
 ## Start here (Windows)
 
@@ -49,8 +83,10 @@ Human scores and availability decisions are independent of the machine classific
 
 ## Deployment and security
 
+The hosted application is available through the [Railway production deployment](https://nds-validation96-production.up.railway.app). The Railway launcher requires a persistent volume, uses secure cookies, and initializes a database only if it does not already exist. Do not publish participant credentials, restricted study records or coordinator exports. The online service is intended for authorized study use.
+
 Local launcher binds to localhost by default. For simultaneous access from four separate computers, use a controlled shared host, not four isolated SQLite instances. A trusted LAN deployment can bind `python app.py serve --host 0.0.0.0 --port 8000`; configure your firewall and share the host's LAN IP with annotators. Do not expose the development HTTP server to the public internet. For remote access, use a qualified administrator, HTTPS, secure cookies, private network and access controls. Docker configuration uses a separate named volume and new database filename; initialize before serving. See `backup_db.py` for a consistent SQLite backup. The prior implementation and unused calibration modules are retained as source, but not active in this application. No external model calls or multi-LLM scoring are performed by this version.
 
 ## Verification and limitations
 
-API tests in `tests/test_platform.py` use temporary synthetic QA records only (no study records). Browser smoke test `tests/browser_v13.py` uses local API bridging and Playwright/Chromium, verifies the English/Bangla switch, training/practice gate and independent holistic lock. The package is not a completed empirical validation or security audit, and it has not been tested on your own Windows machine. Real teaching judgments must be supervisor-approved. No calibration or optimized weights are produced. This is a local annotation application, not a deployed hosted service.
+API tests in `tests/test_platform.py` use temporary synthetic QA records only (no study records). Browser smoke test `tests/browser_v13.py` uses local API bridging and Playwright/Chromium, verifies the English/Bangla switch, training/practice gate and independent holistic lock. The package is not a completed empirical validation or security audit, and it has not been tested on your own Windows machine. Real teaching judgments must be supervisor-approved. No calibration or optimized weights are produced. The application supports both local installation and an authenticated Railway-hosted deployment. A successful deployment does not replace scientific validation, supervisor review, or a security audit.
